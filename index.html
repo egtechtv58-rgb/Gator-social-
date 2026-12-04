@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090e0c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="./file_000000003f888243959e4fc5d7d2cb5d.png">
@@ -15,49 +15,50 @@ body{margin:0;background:#090e0c;color:#fff;font-family:Arial,sans-serif}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 .green{color:#00d477}
-.auth{max-width:420px;margin:70px auto;padding:25px;text-align:center}
-.logo{font-size:35px;font-weight:900;color:#00d477;letter-spacing:2px}
-.auth h2{margin-top:35px}
-.auth input,.field{width:100%;padding:15px;margin:9px 0;background:#151d19;border:1px solid #29362f;border-radius:12px;color:white;outline:none}
-.btn{background:#00d477;color:#001b10;border:0;padding:14px 20px;border-radius:12px;font-weight:bold}
-.auth .btn{width:100%;margin-top:12px}
+.auth{max-width:420px;margin:55px auto;padding:25px;text-align:center}
+.logo{font-size:34px;font-weight:900;color:#00d477;letter-spacing:2px}
+.auth h2{margin-top:30px}
+.field{width:100%;padding:14px;margin:8px 0;background:#151e18;border:1px solid #29372e;border-radius:12px;color:white;outline:none}
+.btn{background:#00d477;color:#001b10;border:0;padding:13px 18px;border-radius:11px;font-weight:bold}
+.auth .btn{width:100%;margin-top:10px}
 .secondary{background:#202b24;color:white}
-#message{color:#ffb7b7;font-size:13px;overflow-wrap:anywhere}
-.app{display:none;max-width:650px;margin:auto;min-height:100vh;padding-bottom:85px}
-header{height:65px;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b2820;position:sticky;top:0;background:#090e0c;z-index:5}
+#message{font-size:13px;color:#ffb7b7;overflow-wrap:anywhere}
+.app{display:none;max-width:650px;margin:auto;min-height:100vh;padding-bottom:80px}
+header{height:65px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;background:#090e0c;border-bottom:1px solid #203027;position:sticky;top:0;z-index:5}
 header .logo{font-size:25px}
-.iconbtn{background:#17221b;color:white;border:0;border-radius:50%;padding:10px}
 main{padding:20px}
 .welcome{font-size:26px;font-weight:bold}
-.sub{color:#8b9a90;font-size:14px}
-.stories{display:flex;gap:17px;overflow:auto;padding:20px 0}
+.sub,.muted{color:#91a096;font-size:13px}
+.stories{display:flex;gap:18px;overflow:auto;padding:18px 0}
 .story{text-align:center;font-size:12px;color:#c5d0c8;min-width:55px}
-.avatar,.miniavatar,.bigavatar{background:#153c29;color:#00d477;border:2px solid #00d477;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.avatar,.miniavatar,.bigavatar{background:#153c29;color:#00d477;border:2px solid #00d477;border-radius:50%;display:grid;place-items:center;font-weight:bold;flex-shrink:0}
 .avatar{width:48px;height:48px;margin:0 auto 7px}
-.miniavatar{width:38px;height:38px;flex-shrink:0}
-.composer,.post,.profilebox{background:#121b15;border:1px solid #233128;border-radius:16px;padding:15px;margin-bottom:17px}
+.miniavatar{width:38px;height:38px}
+.bigavatar{width:75px;height:75px;font-size:28px}
+.composer,.post,.profilebox{background:#121b15;border:1px solid #26352b;border-radius:16px;padding:15px;margin-bottom:16px}
 .composerrow,.posthead,.profiletop{display:flex;align-items:center;gap:12px}
-.composer input{flex:1;min-width:0;background:#202b24;border:0;border-radius:20px;padding:12px;color:white}
+.composerrow input{flex:1;min-width:0;background:#202b24;border:0;border-radius:20px;padding:12px;color:white}
 .greenbtn{background:#00d477;color:#001b10;border:0;border-radius:10px;padding:11px 15px;font-weight:bold}
 .posthead{margin-bottom:12px}
 .username{font-weight:bold}
 .time{font-size:12px;color:#829087;margin-top:4px}
-.posttext{line-height:1.6;overflow-wrap:anywhere}
-.postart{background:linear-gradient(135deg,#073d25,#00a95d);height:120px;border-radius:12px;display:grid;place-items:center;font-size:30px;font-weight:900;letter-spacing:5px}
-.actions{display:flex;gap:20px;border-top:1px solid #263329;padding-top:12px;margin-top:14px}
-.action{background:none;border:0;color:#b5c1b8}
+.posttext{line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.actions{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #263329;padding-top:12px;margin-top:14px}
+.action{background:none;border:0;color:#b5c1b8;padding:3px}
 .liked{color:#00d477}
 .page{display:none}
 .page.active{display:block}
-.field{resize:vertical}
 nav{position:fixed;bottom:0;left:0;right:0;background:#101812;border-top:1px solid #29362f;display:flex;justify-content:center;z-index:10}
-nav button{background:none;border:0;color:#8b9a90;padding:12px 0;width:25%;font-size:12px}
+nav button{background:none;border:0;color:#8b9a90;padding:11px 0;width:25%;font-size:12px}
 nav button b{display:block;font-size:22px;margin-bottom:3px}
 nav button.active{color:#00d477}
-.bigavatar{width:75px;height:75px;font-size:30px}
-.statrow{display:flex;justify-content:space-around;text-align:center;margin:25px 0;color:#a8b5ab}
-.statrow strong{display:block;color:white;font-size:20px}
-.logout{margin-top:20px;width:100%}
+.post textarea{width:100%;background:#202b24;color:white;border:0;border-radius:10px;padding:12px}
+.commentbox{border-top:1px solid #263329;margin-top:12px;padding-top:10px}
+.commentitem{padding:8px 0;border-bottom:1px solid #263329;font-size:13px;overflow-wrap:anywhere}
+.commentform{display:flex;gap:7px;margin-top:10px}
+.commentform input{min-width:0;flex:1;background:#202b24;color:white;border:0;border-radius:9px;padding:10px}
+.logout{width:100%;margin-top:20px}
+.status{font-size:13px;color:#00d477;min-height:18px}
 </style>
 </head>
 
@@ -67,233 +68,336 @@ nav button.active{color:#00d477}
   <div class="logo">GATOR.</div>
   <h2>Welcome to Gator Social</h2>
   <p class="sub">Connect. Share. Discover.</p>
-
-  <input id="authEmail" type="email" placeholder="Email address">
-  <input id="authPassword" type="password" placeholder="Password (at least 6 characters)">
-
-  <button class="btn" onclick="gatorSignup()">Create account</button>
-  <button class="btn secondary" onclick="gatorLogin()">Log in</button>
+  <input class="field" id="nameInput" placeholder="Your display name">
+  <input class="field" id="emailInput" type="email" placeholder="Email address">
+  <input class="field" id="passwordInput" type="password" placeholder="Password (6+ characters)">
+  <button class="btn" onclick="signup()">Create account</button>
+  <button class="btn secondary" onclick="login()">Log in</button>
   <p id="message"></p>
 </div>
 
 <div class="app" id="mainApp">
-
 <header>
-  <div class="logo">GATOR<span>.</span></div>
-  <button class="iconbtn" onclick="alert('You are all caught up!')">♧</button>
+  <div class="logo">GATOR.</div>
+  <button class="greenbtn" onclick="refreshPosts()">↻ Refresh</button>
 </header>
 
 <main>
-
 <section id="home" class="page active">
   <div class="welcome">Your feed</div>
   <p class="sub">See what's happening in your circle.</p>
-
   <div class="stories">
     <div class="story"><div class="avatar">＋</div>Your story</div>
-    <div class="story"><div class="avatar">A</div>Alex</div>
-    <div class="story"><div class="avatar">M</div>Mia</div>
-    <div class="story"><div class="avatar">J</div>Jay</div>
-    <div class="story"><div class="avatar">K</div>Kofi</div>
+    <div class="story"><div class="avatar">A</div>Community</div>
+    <div class="story"><div class="avatar">G</div>Gator</div>
   </div>
-
   <div class="composer">
     <div class="composerrow">
       <div class="miniavatar">G</div>
       <input id="quickPost" placeholder="What's on your mind?">
-      <button class="greenbtn" onclick="makePost()">Post</button>
+      <button class="greenbtn" onclick="createPost('quickPost')">Post</button>
     </div>
   </div>
-
-  <div id="feed">
-    <article class="post">
-      <div class="posthead">
-        <div class="miniavatar">G</div>
-        <div>
-          <div class="username">Gator Team</div>
-          <div class="time">Welcome to Gator Social</div>
-        </div>
-      </div>
-      <p class="posttext">Your space to connect, share ideas and keep up with your people. This is just the beginning. 💚</p>
-      <div class="postart">GATOR</div>
-      <div class="actions">
-        <button class="action" onclick="like(this)">♡ Like</button>
-        <button class="action" onclick="comment()">▢ Comment</button>
-        <button class="action" onclick="share()">↗ Share</button>
-      </div>
-    </article>
-  </div>
+  <div id="feed"><p class="sub">Loading posts...</p></div>
 </section>
 
-<section id="search" class="page">
+<section id="explore" class="page">
   <div class="welcome">Explore</div>
-  <p class="sub">Find people and discover posts.</p>
-  <input class="field" placeholder="Search Gator (coming soon)">
+  <p class="sub">Discover what people are sharing.</p>
+  <input class="field" id="searchInput" placeholder="Search posts..." oninput="filterPosts()">
+  <div id="exploreFeed"></div>
 </section>
 
 <section id="create" class="page">
   <div class="welcome">Create a post</div>
-  <p class="sub">Share something with your circle.</p>
-  <textarea id="newPost" class="field" rows="5" placeholder="What's happening?"></textarea>
-  <button class="greenbtn" style="width:100%" onclick="publish()">Publish post</button>
+  <p class="sub">Share something with the Gator community.</p>
+  <textarea class="field" id="newPost" rows="5" placeholder="What's happening?"></textarea>
+  <button class="greenbtn" style="width:100%" onclick="createPost('newPost')">Publish post</button>
+  <p class="status" id="createStatus"></p>
 </section>
 
 <section id="profile" class="page">
   <div class="welcome">Your profile</div>
   <div class="profilebox">
     <div class="profiletop">
-      <div class="bigavatar">G</div>
+      <div class="bigavatar" id="profileAvatar">G</div>
       <div>
-        <div class="username">Gator User</div>
-        <div class="time" id="profileEmail">@gatoruser</div>
+        <div class="username" id="profileName">Gator User</div>
+        <div class="time" id="profileEmail"></div>
       </div>
     </div>
-    <div class="statrow">
-      <div><strong id="postCount">1</strong>Posts</div>
-      <div><strong>0</strong>Followers</div>
-      <div><strong>0</strong>Following</div>
-    </div>
-    <p class="sub">Welcome to your Gator profile.</p>
-    <button class="btn logout" onclick="gatorLogout()">Log out</button>
+    <p class="sub">Edit your display name</p>
+    <input class="field" id="editName" placeholder="Display name">
+    <button class="greenbtn" onclick="saveProfile()">Save profile</button>
+    <p class="status" id="profileStatus"></p>
+    <button class="btn secondary logout" onclick="logout()">Log out</button>
   </div>
 </section>
-
 </main>
 
 <nav>
   <button class="active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
-  <button onclick="showPage('search',this)"><b>⌕</b>Explore</button>
+  <button onclick="showPage('explore',this)"><b>⌕</b>Explore</button>
   <button onclick="showPage('create',this)"><b>＋</b>Create</button>
   <button onclick="showPage('profile',this)"><b>◉</b>Profile</button>
 </nav>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+ getFirestore,collection,doc,setDoc,getDoc,
+ addDoc,getDocs,deleteDoc,query,orderBy,limit,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCY8x2SMSFTslARTzYcJMH_uzGs5NJ0p9w",
-  authDomain: "gator-social.firebaseapp.com",
-  projectId: "gator-social",
-  storageBucket: "gator-social.firebasestorage.app",
-  messagingSenderId: "400293637213",
-  appId: "1:400293637213:web:a94916611c06d871b8b1b4"
+const firebaseConfig={
+ apiKey:"AIzaSyCY8x2SMSFTslARTzYcJMH_uzGs5NJ0p9w",
+ authDomain:"gator-social.firebaseapp.com",
+ projectId:"gator-social",
+ storageBucket:"gator-social.firebasestorage.app",
+ messagingSenderId:"400293637213",
+ appId:"1:400293637213:web:a94916611c06d871b8b1b4"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+let currentUser=null;
+let postsCache=[];
 
-window.gatorSignup = async function() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("message");
+const $=id=>document.getElementById(id);
+const say=(id,msg)=>$(id).textContent=msg;
 
-  try {
-    if (!email || !password) throw new Error("Enter your email and password.");
-    await createUserWithEmailAndPassword(auth,email,password);
-    message.textContent = "Account created!";
-  } catch(error) {
-    message.textContent = error.message;
-  }
+window.signup=async()=>{
+ const name=$("nameInput").value.trim();
+ const email=$("emailInput").value.trim();
+ const password=$("passwordInput").value;
+ try{
+  if(!name||!email||!password)throw Error("Complete all fields.");
+  if(name.length>30)throw Error("Name must be 30 characters or fewer.");
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",result.user.uid),{
+   name:name,createdAt:serverTimestamp()
+  });
+  say("message","Account created!");
+ }catch(e){say("message",e.message);}
 };
 
-window.gatorLogin = async function() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("message");
-
-  try {
-    if (!email || !password) throw new Error("Enter your email and password.");
-    await signInWithEmailAndPassword(auth,email,password);
-    message.textContent = "Login successful!";
-  } catch(error) {
-    message.textContent = error.message;
-  }
+window.login=async()=>{
+ try{
+  await signInWithEmailAndPassword(
+   auth,$("emailInput").value.trim(),$("passwordInput").value
+  );
+  say("message","Welcome back!");
+ }catch(e){say("message",e.message);}
 };
 
-window.gatorLogout = async function() {
-  await signOut(auth);
-};
+window.logout=()=>signOut(auth);
 
-onAuthStateChanged(auth,user => {
-  document.getElementById("authScreen").style.display = user ? "none" : "block";
-  document.getElementById("mainApp").style.display = user ? "block" : "none";
-
-  if(user) {
-    document.getElementById("profileEmail").textContent = user.email;
-  }
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ $("authScreen").style.display=user?"none":"block";
+ $("mainApp").style.display=user?"block":"none";
+ if(user){
+  await loadProfile();
+  await refreshPosts();
+ }
 });
 
-window.showPage = function(id,button) {
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-};
-
-window.like = function(button) {
-  button.classList.toggle("liked");
-  button.textContent = button.classList.contains("liked") ? "♥ Liked" : "♡ Like";
-};
-
-window.comment = function() {
-  alert("Comments are coming in a future update.");
-};
-
-window.share = function() {
-  alert("Sharing is coming in a future update.");
-};
-
-function addPost(content) {
-  if(!content.trim()) return;
-
-  const post = document.createElement("article");
-  post.className = "post";
-
-  const head = document.createElement("div");
-  head.className = "posthead";
-  head.innerHTML = '<div class="miniavatar">G</div><div><div class="username">Gator User</div><div class="time">Just now</div></div>';
-
-  const paragraph = document.createElement("p");
-  paragraph.className = "posttext";
-  paragraph.textContent = content;
-
-  const actions = document.createElement("div");
-  actions.className = "actions";
-  actions.innerHTML = '<button class="action">♡ Like</button><button class="action" onclick="comment()">▢ Comment</button><button class="action" onclick="share()">↗ Share</button>';
-
-  actions.querySelector("button").onclick = function(){ window.like(this); };
-
-  post.append(head,paragraph,actions);
-  document.getElementById("feed").prepend(post);
-
-  const count = document.getElementById("postCount");
-  count.textContent = Number(count.textContent) + 1;
+async function loadProfile(){
+ const snap=await getDoc(doc(db,"users",currentUser.uid));
+ const name=snap.exists()?snap.data().name:"Gator User";
+ $("profileName").textContent=name;
+ $("profileAvatar").textContent=name.charAt(0).toUpperCase();
+ $("profileEmail").textContent=currentUser.email;
+ $("editName").value=name;
 }
 
-window.makePost = function() {
-  const input = document.getElementById("quickPost");
-  addPost(input.value);
-  input.value = "";
+window.saveProfile=async()=>{
+ try{
+  const name=$("editName").value.trim();
+  if(!name||name.length>30)throw Error("Enter a name up to 30 characters.");
+  await setDoc(doc(db,"users",currentUser.uid),{name},{merge:true});
+  await loadProfile();
+  say("profileStatus","Profile updated!");
+  await refreshPosts();
+ }catch(e){say("profileStatus",e.message);}
 };
 
-window.publish = function() {
-  const input = document.getElementById("newPost");
-  addPost(input.value);
-  input.value = "";
-  window.showPage("home",document.querySelector("nav button"));
+window.createPost=async inputId=>{
+ try{
+  const text=$(inputId).value.trim();
+  if(!text)return;
+  if(text.length>2000)throw Error("Posts must be under 2,000 characters.");
+  const profile=await getDoc(doc(db,"users",currentUser.uid));
+  const name=profile.exists()?profile.data().name:"Gator User";
+  await addDoc(collection(db,"posts"),{
+   uid:currentUser.uid,name:name,text:text,
+   createdAt:serverTimestamp()
+  });
+  $(inputId).value="";
+  say("createStatus","Your post is published!");
+  await refreshPosts();
+  showPage("home",document.querySelector("nav button"));
+ }catch(e){alert(e.message);}
 };
 
-console.log("Gator Social is connected to Firebase!");
+window.refreshPosts=async()=>{
+ try{
+  const q=query(collection(db,"posts"),orderBy("createdAt","desc"),limit(50));
+  const snap=await getDocs(q);
+  postsCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  await renderFeeds();
+ }catch(e){
+  $("feed").textContent="Could not load posts: "+e.message;
+ }
+};
+
+async function renderFeeds(){
+ await renderList("feed",postsCache);
+ await renderList("exploreFeed",postsCache);
+}
+
+async function renderList(target,posts){
+ const root=$(target);
+ root.replaceChildren();
+ if(!posts.length){
+  root.textContent="No posts yet. Be the first to share!";
+  return;
+ }
+ for(const post of posts){
+  const card=document.createElement("article");
+  card.className="post";
+
+  const head=document.createElement("div");
+  head.className="posthead";
+  const avatar=document.createElement("div");
+  avatar.className="miniavatar";
+  avatar.textContent=(post.name||"G").charAt(0).toUpperCase();
+  const who=document.createElement("div");
+  const username=document.createElement("div");
+  username.className="username";
+  username.textContent=post.name||"Gator User";
+  const time=document.createElement("div");
+  time.className="time";
+  time.textContent=post.createdAt?.toDate?
+   post.createdAt.toDate().toLocaleString():"Just now";
+  who.append(username,time);
+  head.append(avatar,who);
+
+  const body=document.createElement("p");
+  body.className="posttext";
+  body.textContent=post.text;
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+  const likeButton=document.createElement("button");
+  likeButton.className="action";
+  likeButton.textContent="♡ Like";
+  const commentButton=document.createElement("button");
+  commentButton.className="action";
+  commentButton.textContent="▢ Comments";
+  actions.append(likeButton,commentButton);
+
+  const commentArea=document.createElement("div");
+  commentArea.className="commentbox";
+  commentArea.hidden=true;
+
+  likeButton.onclick=()=>toggleLike(post.id,likeButton);
+  commentButton.onclick=async()=>{
+   commentArea.hidden=!commentArea.hidden;
+   if(!commentArea.hidden)await loadComments(post.id,commentArea);
+  };
+
+  card.append(head,body,actions,commentArea);
+  root.append(card);
+
+  const likeSnap=await getDocs(collection(db,"posts",post.id,"likes"));
+  const myLike=await getDoc(doc(db,"posts",post.id,"likes",currentUser.uid));
+  likeButton.textContent=(myLike.exists()?"♥ Liked":"♡ Like")+" · "+likeSnap.size;
+  if(myLike.exists())likeButton.classList.add("liked");
+ }
+}
+
+window.toggleLike=async(postId,button)=>{
+ try{
+  const likeRef=doc(db,"posts",postId,"likes",currentUser.uid);
+  const existing=await getDoc(likeRef);
+  if(existing.exists())await deleteDoc(likeRef);
+  else await setDoc(likeRef,{
+   uid:currentUser.uid,createdAt:serverTimestamp()
+  });
+  const count=await getDocs(collection(db,"posts",postId,"likes"));
+  const now=await getDoc(likeRef);
+  button.textContent=(now.exists()?"♥ Liked":"♡ Like")+" · "+count.size;
+  button.classList.toggle("liked",now.exists());
+ }catch(e){alert(e.message);}
+};
+
+async function loadComments(postId,area){
+ area.replaceChildren();
+ const list=document.createElement("div");
+ area.append(list);
+ try{
+  const q=query(collection(db,"posts",postId,"comments"),orderBy("createdAt","asc"),limit(50));
+  const snap=await getDocs(q);
+  if(snap.empty)list.textContent="No comments yet.";
+  snap.forEach(d=>{
+   const item=document.createElement("div");
+   item.className="commentitem";
+   const name=document.createElement("b");
+   name.textContent=d.data().name+": ";
+   const text=document.createElement("span");
+   text.textContent=d.data().text;
+   item.append(name,text);
+   list.append(item);
+  });
+ }catch(e){list.textContent=e.message;}
+
+ const form=document.createElement("div");
+ form.className="commentform";
+ const input=document.createElement("input");
+ input.placeholder="Write a comment...";
+ const send=document.createElement("button");
+ send.className="greenbtn";
+ send.textContent="Send";
+ send.onclick=async()=>{
+  try{
+   const text=input.value.trim();
+   if(!text)return;
+   if(text.length>500)throw Error("Comment is too long.");
+   const profile=await getDoc(doc(db,"users",currentUser.uid));
+   const name=profile.exists()?profile.data().name:"Gator User";
+   await addDoc(collection(db,"posts",postId,"comments"),{
+    uid:currentUser.uid,name,text,createdAt:serverTimestamp()
+   });
+   await loadComments(postId,area);
+  }catch(e){alert(e.message);}
+ };
+ form.append(input,send);
+ area.append(form);
+}
+
+window.filterPosts=()=>{
+ const term=$("searchInput").value.toLowerCase();
+ const results=postsCache.filter(p=>
+  (p.text||"").toLowerCase().includes(term)||
+  (p.name||"").toLowerCase().includes(term)
+ );
+ renderList("exploreFeed",results);
+};
+
+window.showPage=(id,button)=>{
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+};
 </script>
-
 </body>
 </html>
