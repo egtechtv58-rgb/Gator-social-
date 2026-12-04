@@ -39,6 +39,16 @@ if ("serviceWorker" in navigator) {
 }
   </script>
 <body>
+  <div id="authScreen" style="display:none;min-height:100vh;background:#090e0c;color:white;padding:30px 20px;text-align:center">
+  <h1 style="color:#00d477">GATOR.</h1>
+  <h2>Welcome to Gator Social</h2>
+  <p>Create your account or log in.</p>
+  <input id="authEmail" type="email" placeholder="Email" style="padding:14px;width:90%;margin:8px">
+  <input id="authPassword" type="password" placeholder="Password" style="padding:14px;width:90%;margin:8px">
+  <button onclick="gatorSignup()">Sign up</button>
+  <button onclick="gatorLogin()">Log in</button>
+  <p id="authMessage"></p>
+  </div>
 <div class="app">
 <header><div class="logo">GATOR<span>.</span></div><button class="iconbtn" aria-label="Notifications" onclick="alert('You’re all caught up!')">♧</button></header>
 <main>
