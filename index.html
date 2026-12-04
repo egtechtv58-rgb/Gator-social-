@@ -1,86 +1,183 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="./file_000000003f888243959e4fc5d7d2cb5d.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="manifest" href="manifest.json">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b100e">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e0c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="./file_000000003f888243959e4fc5d7d2cb5d.png">
 <title>Gator Social</title>
+
 <style>
-:root{--bg:#090e0c;--panel:#111a16;--panel2:#17231d;--green:#00d477;--muted:#91a49a;--line:#23332b;--white:#f4faf6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:78px}
-header{position:sticky;top:0;z-index:5;background:#090e0cf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:15px 17px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:23px;font-weight:900;letter-spacing:1.5px;color:var(--green)}.logo span{color:white}
-.iconbtn{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:12px;padding:9px 12px;font-size:17px}
-main{padding:16px}.welcome{font-size:22px;font-weight:800;margin:4px 0}.sub{color:var(--muted);margin:0 0 18px}
-.stories{display:flex;gap:13px;overflow:auto;padding:3px 0 18px}.story{flex:0 0 65px;text-align:center;font-size:12px;color:var(--muted)}.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;background:linear-gradient(135deg,#194d36,#0c2117);border:2px solid var(--green);font-size:21px;color:white}
-.composer,.post,.profilebox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:15px}
-.composerrow{display:flex;gap:10px;align-items:center}.composer input{min-width:0;flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;color:white;outline:none}
-button{cursor:pointer}.greenbtn{background:var(--green);color:#052113;border:0;border-radius:12px;padding:11px 14px;font-weight:800}
-.posthead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.miniavatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#214a35;font-weight:800}.username{font-weight:750}.time{color:var(--muted);font-size:12px}.posttext{line-height:1.5;margin:8px 0 13px}
-.postart{height:190px;border-radius:14px;background:radial-gradient(circle at 70% 30%,#1e6545,#10251a 45%,#0b120e);display:grid;place-items:center;color:var(--green);font-size:42px;font-weight:900;letter-spacing:4px;margin-bottom:12px}
-.actions{display:flex;gap:18px;color:var(--muted)}.action{background:none;border:0;color:inherit;font-size:14px;padding:5px 0}.action.liked{color:var(--green)}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;background:#0d1511f5;border-top:1px solid var(--line);padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:8}
-nav button{border:0;background:none;color:var(--muted);font-size:12px;display:grid;gap:3px;justify-items:center;min-width:58px}nav button b{font-size:20px;font-weight:500}nav button.active{color:var(--green)}
-.page{display:none}.page.active{display:block}.field{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;color:white;margin:7px 0 12px}.profiletop{display:flex;gap:14px;align-items:center}.bigavatar{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:#214a35;font-size:28px}.statrow{display:flex;gap:25px;margin:18px 0;color:var(--muted)}.statrow strong{display:block;color:white;font-size:18px}
-.empty{color:var(--muted);text-align:center;padding:35px 10px}
+*{box-sizing:border-box}
+body{margin:0;background:#090e0c;color:#fff;font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.green{color:#00d477}
+.auth{max-width:420px;margin:70px auto;padding:25px;text-align:center}
+.logo{font-size:35px;font-weight:900;color:#00d477;letter-spacing:2px}
+.auth h2{margin-top:35px}
+.auth input,.field{width:100%;padding:15px;margin:9px 0;background:#151d19;border:1px solid #29362f;border-radius:12px;color:white;outline:none}
+.btn{background:#00d477;color:#001b10;border:0;padding:14px 20px;border-radius:12px;font-weight:bold}
+.auth .btn{width:100%;margin-top:12px}
+.secondary{background:#202b24;color:white}
+#message{color:#ffb7b7;font-size:13px;overflow-wrap:anywhere}
+.app{display:none;max-width:650px;margin:auto;min-height:100vh;padding-bottom:85px}
+header{height:65px;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b2820;position:sticky;top:0;background:#090e0c;z-index:5}
+header .logo{font-size:25px}
+.iconbtn{background:#17221b;color:white;border:0;border-radius:50%;padding:10px}
+main{padding:20px}
+.welcome{font-size:26px;font-weight:bold}
+.sub{color:#8b9a90;font-size:14px}
+.stories{display:flex;gap:17px;overflow:auto;padding:20px 0}
+.story{text-align:center;font-size:12px;color:#c5d0c8;min-width:55px}
+.avatar,.miniavatar,.bigavatar{background:#153c29;color:#00d477;border:2px solid #00d477;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.avatar{width:48px;height:48px;margin:0 auto 7px}
+.miniavatar{width:38px;height:38px;flex-shrink:0}
+.composer,.post,.profilebox{background:#121b15;border:1px solid #233128;border-radius:16px;padding:15px;margin-bottom:17px}
+.composerrow,.posthead,.profiletop{display:flex;align-items:center;gap:12px}
+.composer input{flex:1;min-width:0;background:#202b24;border:0;border-radius:20px;padding:12px;color:white}
+.greenbtn{background:#00d477;color:#001b10;border:0;border-radius:10px;padding:11px 15px;font-weight:bold}
+.posthead{margin-bottom:12px}
+.username{font-weight:bold}
+.time{font-size:12px;color:#829087;margin-top:4px}
+.posttext{line-height:1.6;overflow-wrap:anywhere}
+.postart{background:linear-gradient(135deg,#073d25,#00a95d);height:120px;border-radius:12px;display:grid;place-items:center;font-size:30px;font-weight:900;letter-spacing:5px}
+.actions{display:flex;gap:20px;border-top:1px solid #263329;padding-top:12px;margin-top:14px}
+.action{background:none;border:0;color:#b5c1b8}
+.liked{color:#00d477}
+.page{display:none}
+.page.active{display:block}
+.field{resize:vertical}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101812;border-top:1px solid #29362f;display:flex;justify-content:center;z-index:10}
+nav button{background:none;border:0;color:#8b9a90;padding:12px 0;width:25%;font-size:12px}
+nav button b{display:block;font-size:22px;margin-bottom:3px}
+nav button.active{color:#00d477}
+.bigavatar{width:75px;height:75px;font-size:30px}
+.statrow{display:flex;justify-content:space-around;text-align:center;margin:25px 0;color:#a8b5ab}
+.statrow strong{display:block;color:white;font-size:20px}
+.logout{margin-top:20px;width:100%}
 </style>
 </head>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("Gator is ready!"))
-      .catch(error => console.log(error));
-  });
-}
-  </script>
+
 <body>
-  <div id="authScreen" style="display:none;min-height:100vh;background:#090e0c;color:white;padding:30px 20px;text-align:center">
-  <h1 style="color:#00d477">GATOR.</h1>
+
+<div class="auth" id="authScreen">
+  <div class="logo">GATOR.</div>
   <h2>Welcome to Gator Social</h2>
-  <p>Create your account or log in.</p>
-  <input id="authEmail" type="email" placeholder="Email" style="padding:14px;width:90%;margin:8px">
-  <input id="authPassword" type="password" placeholder="Password" style="padding:14px;width:90%;margin:8px">
-  <button onclick="gatorSignup()">Sign up</button>
-  <button onclick="gatorLogin()">Log in</button>
-  <p id="authMessage"></p>
-  </div>
-<div class="app">
-<header><div class="logo">GATOR<span>.</span></div><button class="iconbtn" aria-label="Notifications" onclick="alert('You’re all caught up!')">♧</button></header>
+  <p class="sub">Connect. Share. Discover.</p>
+
+  <input id="authEmail" type="email" placeholder="Email address">
+  <input id="authPassword" type="password" placeholder="Password (at least 6 characters)">
+
+  <button class="btn" onclick="gatorSignup()">Create account</button>
+  <button class="btn secondary" onclick="gatorLogin()">Log in</button>
+  <p id="message"></p>
+</div>
+
+<div class="app" id="mainApp">
+
+<header>
+  <div class="logo">GATOR<span>.</span></div>
+  <button class="iconbtn" onclick="alert('You are all caught up!')">♧</button>
+</header>
+
 <main>
+
 <section id="home" class="page active">
-<div class="welcome">Your feed</div><p class="sub">See what’s happening in your circle.</p>
-<div class="stories">
-<div class="story"><div class="avatar">＋</div>Your story</div><div class="story"><div class="avatar">A</div>Alex</div><div class="story"><div class="avatar">M</div>Mia</div><div class="story"><div class="avatar">J</div>Jay</div><div class="story"><div class="avatar">K</div>Kofi</div>
-</div>
-<div class="composer"><div class="composerrow"><div class="miniavatar">G</div><input id="quickPost" placeholder="What's on your mind?"><button class="greenbtn" onclick="makePost()">Post</button></div></div>
-<div id="feed">
-<article class="post"><div class="posthead"><div class="miniavatar">G</div><div><div class="username">Gator Team</div><div class="time">Welcome to Gator Social</div></div></div><p class="posttext">Your space to connect, share ideas and keep up with your people. This is just the beginning. 💚</p><div class="postart">GATOR</div><div class="actions"><button class="action" onclick="like(this)">♡ <span>Like</span></button><button class="action" onclick="comment()">▢ Comment</button><button class="action" onclick="share()">↗ Share</button></div></article>
-</div>
+  <div class="welcome">Your feed</div>
+  <p class="sub">See what's happening in your circle.</p>
+
+  <div class="stories">
+    <div class="story"><div class="avatar">＋</div>Your story</div>
+    <div class="story"><div class="avatar">A</div>Alex</div>
+    <div class="story"><div class="avatar">M</div>Mia</div>
+    <div class="story"><div class="avatar">J</div>Jay</div>
+    <div class="story"><div class="avatar">K</div>Kofi</div>
+  </div>
+
+  <div class="composer">
+    <div class="composerrow">
+      <div class="miniavatar">G</div>
+      <input id="quickPost" placeholder="What's on your mind?">
+      <button class="greenbtn" onclick="makePost()">Post</button>
+    </div>
+  </div>
+
+  <div id="feed">
+    <article class="post">
+      <div class="posthead">
+        <div class="miniavatar">G</div>
+        <div>
+          <div class="username">Gator Team</div>
+          <div class="time">Welcome to Gator Social</div>
+        </div>
+      </div>
+      <p class="posttext">Your space to connect, share ideas and keep up with your people. This is just the beginning. 💚</p>
+      <div class="postart">GATOR</div>
+      <div class="actions">
+        <button class="action" onclick="like(this)">♡ Like</button>
+        <button class="action" onclick="comment()">▢ Comment</button>
+        <button class="action" onclick="share()">↗ Share</button>
+      </div>
+    </article>
+  </div>
 </section>
-<section id="search" class="page"><div class="welcome">Explore</div><p class="sub">Find people and discover posts.</p><input class="field" placeholder="Search Gator (demo only)" oninput="document.getElementById('searchNote').textContent=this.value?'Search will be connected in a future version.':''"><p id="searchNote" class="sub"></p></section>
-<section id="create" class="page"><div class="welcome">Create a post</div><p class="sub">Share something with your circle.</p><textarea id="newPost" class="field" rows="5" placeholder="What's happening?"></textarea><button class="greenbtn" style="width:100%" onclick="publish()">Publish post</button></section>
-<section id="profile" class="page"><div class="welcome">Your profile</div><div class="profilebox"><div class="profiletop"><div class="bigavatar">G</div><div><div class="username">Gator User</div><div class="time">@gatoruser</div></div></div><div class="statrow"><div><strong id="postCount">1</strong>Posts</div><div><strong>0</strong>Followers</div><div><strong>0</strong>Following</div></div><p class="sub">Welcome to your Gator profile. Profile editing is coming next.</p></div></section>
+
+<section id="search" class="page">
+  <div class="welcome">Explore</div>
+  <p class="sub">Find people and discover posts.</p>
+  <input class="field" placeholder="Search Gator (coming soon)">
+</section>
+
+<section id="create" class="page">
+  <div class="welcome">Create a post</div>
+  <p class="sub">Share something with your circle.</p>
+  <textarea id="newPost" class="field" rows="5" placeholder="What's happening?"></textarea>
+  <button class="greenbtn" style="width:100%" onclick="publish()">Publish post</button>
+</section>
+
+<section id="profile" class="page">
+  <div class="welcome">Your profile</div>
+  <div class="profilebox">
+    <div class="profiletop">
+      <div class="bigavatar">G</div>
+      <div>
+        <div class="username">Gator User</div>
+        <div class="time" id="profileEmail">@gatoruser</div>
+      </div>
+    </div>
+    <div class="statrow">
+      <div><strong id="postCount">1</strong>Posts</div>
+      <div><strong>0</strong>Followers</div>
+      <div><strong>0</strong>Following</div>
+    </div>
+    <p class="sub">Welcome to your Gator profile.</p>
+    <button class="btn logout" onclick="gatorLogout()">Log out</button>
+  </div>
+</section>
+
 </main>
-<nav><button class="active" onclick="show('home',this)"><b>⌂</b>Home</button><button onclick="show('search',this)"><b>⌕</b>Explore</button><button onclick="show('create',this)"><b>＋</b>Create</button><button onclick="show('profile',this)"><b>◉</b>Profile</button></nav>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
+  <button onclick="showPage('search',this)"><b>⌕</b>Explore</button>
+  <button onclick="showPage('create',this)"><b>＋</b>Create</button>
+  <button onclick="showPage('profile',this)"><b>◉</b>Profile</button>
+</nav>
 </div>
-<script>
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-function like(btn){btn.classList.toggle('liked');btn.innerHTML=btn.classList.contains('liked')?'♥ <span>Liked</span>':'♡ <span>Like</span>'}
-function comment(){alert('Comments will be added in the next build.')}
-function share(){alert('Sharing will be added in the next build.')}
-function addPost(text){if(!text.trim())return;let p=document.createElement('article');p.className='post';p.innerHTML='<div class="posthead"><div class="miniavatar">G</div><div><div class="username">Gator User</div><div class="time">Just now</div></div></div><p class="posttext"></p><div class="actions"><button class="action" onclick="like(this)">♡ <span>Like</span></button><button class="action" onclick="comment()">▢ Comment</button><button class="action" onclick="share()">↗ Share</button></div>';p.querySelector('.posttext').textContent=text;document.getElementById('feed').prepend(p);document.getElementById('postCount').textContent=Number(document.getElementById('postCount').textContent)+1}
-function makePost(){let i=document.getElementById('quickPost');addPost(i.value);i.value=''}
-function publish(){let t=document.getElementById('newPost');addPost(t.value);t.value='';show('home',document.querySelector('nav button'))}
-</script>
-  <script type="module">
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCY8x2SMSFTslARTzYcJMH_uzGs5NJ0p9w",
@@ -93,9 +190,110 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
 
-console.log("Gator Firebase connected!");
-  </script>
+window.gatorSignup = async function() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("message");
+
+  try {
+    if (!email || !password) throw new Error("Enter your email and password.");
+    await createUserWithEmailAndPassword(auth,email,password);
+    message.textContent = "Account created!";
+  } catch(error) {
+    message.textContent = error.message;
+  }
+};
+
+window.gatorLogin = async function() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("message");
+
+  try {
+    if (!email || !password) throw new Error("Enter your email and password.");
+    await signInWithEmailAndPassword(auth,email,password);
+    message.textContent = "Login successful!";
+  } catch(error) {
+    message.textContent = error.message;
+  }
+};
+
+window.gatorLogout = async function() {
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth,user => {
+  document.getElementById("authScreen").style.display = user ? "none" : "block";
+  document.getElementById("mainApp").style.display = user ? "block" : "none";
+
+  if(user) {
+    document.getElementById("profileEmail").textContent = user.email;
+  }
+});
+
+window.showPage = function(id,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+};
+
+window.like = function(button) {
+  button.classList.toggle("liked");
+  button.textContent = button.classList.contains("liked") ? "♥ Liked" : "♡ Like";
+};
+
+window.comment = function() {
+  alert("Comments are coming in a future update.");
+};
+
+window.share = function() {
+  alert("Sharing is coming in a future update.");
+};
+
+function addPost(content) {
+  if(!content.trim()) return;
+
+  const post = document.createElement("article");
+  post.className = "post";
+
+  const head = document.createElement("div");
+  head.className = "posthead";
+  head.innerHTML = '<div class="miniavatar">G</div><div><div class="username">Gator User</div><div class="time">Just now</div></div>';
+
+  const paragraph = document.createElement("p");
+  paragraph.className = "posttext";
+  paragraph.textContent = content;
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  actions.innerHTML = '<button class="action">♡ Like</button><button class="action" onclick="comment()">▢ Comment</button><button class="action" onclick="share()">↗ Share</button>';
+
+  actions.querySelector("button").onclick = function(){ window.like(this); };
+
+  post.append(head,paragraph,actions);
+  document.getElementById("feed").prepend(post);
+
+  const count = document.getElementById("postCount");
+  count.textContent = Number(count.textContent) + 1;
+}
+
+window.makePost = function() {
+  const input = document.getElementById("quickPost");
+  addPost(input.value);
+  input.value = "";
+};
+
+window.publish = function() {
+  const input = document.getElementById("newPost");
+  addPost(input.value);
+  input.value = "";
+  window.showPage("home",document.querySelector("nav button"));
+};
+
+console.log("Gator Social is connected to Firebase!");
+</script>
+
 </body>
 </html>
