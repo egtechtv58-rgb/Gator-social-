@@ -27,6 +27,15 @@ nav button{border:0;background:none;color:var(--muted);font-size:12px;display:gr
 .empty{color:var(--muted);text-align:center;padding:35px 10px}
 </style>
 </head>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Gator is ready!"))
+      .catch(error => console.log(error));
+  });
+}
+  </script>
 <body>
 <div class="app">
 <header><div class="logo">GATOR<span>.</span></div><button class="iconbtn" aria-label="Notifications" onclick="alert('You’re all caught up!')">♧</button></header>
