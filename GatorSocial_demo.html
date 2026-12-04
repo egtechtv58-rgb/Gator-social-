@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b100e">
+<title>Gator Social</title>
+<style>
+:root{--bg:#090e0c;--panel:#111a16;--panel2:#17231d;--green:#00d477;--muted:#91a49a;--line:#23332b;--white:#f4faf6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:78px}
+header{position:sticky;top:0;z-index:5;background:#090e0cf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:15px 17px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:900;letter-spacing:1.5px;color:var(--green)}.logo span{color:white}
+.iconbtn{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:12px;padding:9px 12px;font-size:17px}
+main{padding:16px}.welcome{font-size:22px;font-weight:800;margin:4px 0}.sub{color:var(--muted);margin:0 0 18px}
+.stories{display:flex;gap:13px;overflow:auto;padding:3px 0 18px}.story{flex:0 0 65px;text-align:center;font-size:12px;color:var(--muted)}.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;background:linear-gradient(135deg,#194d36,#0c2117);border:2px solid var(--green);font-size:21px;color:white}
+.composer,.post,.profilebox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:15px}
+.composerrow{display:flex;gap:10px;align-items:center}.composer input{min-width:0;flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;color:white;outline:none}
+button{cursor:pointer}.greenbtn{background:var(--green);color:#052113;border:0;border-radius:12px;padding:11px 14px;font-weight:800}
+.posthead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.miniavatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#214a35;font-weight:800}.username{font-weight:750}.time{color:var(--muted);font-size:12px}.posttext{line-height:1.5;margin:8px 0 13px}
+.postart{height:190px;border-radius:14px;background:radial-gradient(circle at 70% 30%,#1e6545,#10251a 45%,#0b120e);display:grid;place-items:center;color:var(--green);font-size:42px;font-weight:900;letter-spacing:4px;margin-bottom:12px}
+.actions{display:flex;gap:18px;color:var(--muted)}.action{background:none;border:0;color:inherit;font-size:14px;padding:5px 0}.action.liked{color:var(--green)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;background:#0d1511f5;border-top:1px solid var(--line);padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:8}
+nav button{border:0;background:none;color:var(--muted);font-size:12px;display:grid;gap:3px;justify-items:center;min-width:58px}nav button b{font-size:20px;font-weight:500}nav button.active{color:var(--green)}
+.page{display:none}.page.active{display:block}.field{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;color:white;margin:7px 0 12px}.profiletop{display:flex;gap:14px;align-items:center}.bigavatar{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:#214a35;font-size:28px}.statrow{display:flex;gap:25px;margin:18px 0;color:var(--muted)}.statrow strong{display:block;color:white;font-size:18px}
+.empty{color:var(--muted);text-align:center;padding:35px 10px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">GATOR<span>.</span></div><button class="iconbtn" aria-label="Notifications" onclick="alert('You’re all caught up!')">♧</button></header>
+<main>
+<section id="home" class="page active">
+<div class="welcome">Your feed</div><p class="sub">See what’s happening in your circle.</p>
+<div class="stories">
+<div class="story"><div class="avatar">＋</div>Your story</div><div class="story"><div class="avatar">A</div>Alex</div><div class="story"><div class="avatar">M</div>Mia</div><div class="story"><div class="avatar">J</div>Jay</div><div class="story"><div class="avatar">K</div>Kofi</div>
+</div>
+<div class="composer"><div class="composerrow"><div class="miniavatar">G</div><input id="quickPost" placeholder="What's on your mind?"><button class="greenbtn" onclick="makePost()">Post</button></div></div>
+<div id="feed">
+<article class="post"><div class="posthead"><div class="miniavatar">G</div><div><div class="username">Gator Team</div><div class="time">Welcome to Gator Social</div></div></div><p class="posttext">Your space to connect, share ideas and keep up with your people. This is just the beginning. 💚</p><div class="postart">GATOR</div><div class="actions"><button class="action" onclick="like(this)">♡ <span>Like</span></button><button class="action" onclick="comment()">▢ Comment</button><button class="action" onclick="share()">↗ Share</button></div></article>
+</div>
+</section>
+<section id="search" class="page"><div class="welcome">Explore</div><p class="sub">Find people and discover posts.</p><input class="field" placeholder="Search Gator (demo only)" oninput="document.getElementById('searchNote').textContent=this.value?'Search will be connected in a future version.':''"><p id="searchNote" class="sub"></p></section>
+<section id="create" class="page"><div class="welcome">Create a post</div><p class="sub">Share something with your circle.</p><textarea id="newPost" class="field" rows="5" placeholder="What's happening?"></textarea><button class="greenbtn" style="width:100%" onclick="publish()">Publish post</button></section>
+<section id="profile" class="page"><div class="welcome">Your profile</div><div class="profilebox"><div class="profiletop"><div class="bigavatar">G</div><div><div class="username">Gator User</div><div class="time">@gatoruser</div></div></div><div class="statrow"><div><strong id="postCount">1</strong>Posts</div><div><strong>0</strong>Followers</div><div><strong>0</strong>Following</div></div><p class="sub">Welcome to your Gator profile. Profile editing is coming next.</p></div></section>
+</main>
+<nav><button class="active" onclick="show('home',this)"><b>⌂</b>Home</button><button onclick="show('search',this)"><b>⌕</b>Explore</button><button onclick="show('create',this)"><b>＋</b>Create</button><button onclick="show('profile',this)"><b>◉</b>Profile</button></nav>
+</div>
+<script>
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function like(btn){btn.classList.toggle('liked');btn.innerHTML=btn.classList.contains('liked')?'♥ <span>Liked</span>':'♡ <span>Like</span>'}
+function comment(){alert('Comments will be added in the next build.')}
+function share(){alert('Sharing will be added in the next build.')}
+function addPost(text){if(!text.trim())return;let p=document.createElement('article');p.className='post';p.innerHTML='<div class="posthead"><div class="miniavatar">G</div><div><div class="username">Gator User</div><div class="time">Just now</div></div></div><p class="posttext"></p><div class="actions"><button class="action" onclick="like(this)">♡ <span>Like</span></button><button class="action" onclick="comment()">▢ Comment</button><button class="action" onclick="share()">↗ Share</button></div>';p.querySelector('.posttext').textContent=text;document.getElementById('feed').prepend(p);document.getElementById('postCount').textContent=Number(document.getElementById('postCount').textContent)+1}
+function makePost(){let i=document.getElementById('quickPost');addPost(i.value);i.value=''}
+function publish(){let t=document.getElementById('newPost');addPost(t.value);t.value='';show('home',document.querySelector('nav button'))}
+</script>
+</body>
+</html>
