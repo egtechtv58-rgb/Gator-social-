@@ -1,0 +1,11 @@
+{
+  "name": "Gator Social",
+  "short_name": "Gator",
+  "description": "Connect, share and socialize.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090e0c",
+  "theme_color": "#00d477"
+}
