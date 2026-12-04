@@ -67,5 +67,25 @@ function addPost(text){if(!text.trim())return;let p=document.createElement('arti
 function makePost(){let i=document.getElementById('quickPost');addPost(i.value);i.value=''}
 function publish(){let t=document.getElementById('newPost');addPost(t.value);t.value='';show('home',document.querySelector('nav button'))}
 </script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCY8x2SMSFTslARTzYcJMH_uzGs5NJ0p9w",
+  authDomain: "gator-social.firebaseapp.com",
+  projectId: "gator-social",
+  storageBucket: "gator-social.firebasestorage.app",
+  messagingSenderId: "400293637213",
+  appId: "1:400293637213:web:a94916611c06d871b8b1b4"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+console.log("Gator Firebase connected!");
+  </script>
 </body>
 </html>
