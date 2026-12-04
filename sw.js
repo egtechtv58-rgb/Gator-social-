@@ -1,9 +1,10 @@
-const CACHE_NAME = "gator-social-v1";
+const CACHE_NAME = "gator-social-v2";
 
 const FILES = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./file_000000003f888243959e4fc5d7d2cb5d.png"
 ];
 
 self.addEventListener("install", event => {
